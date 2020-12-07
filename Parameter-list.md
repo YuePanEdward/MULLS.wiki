@@ -24,6 +24,9 @@
 |    pt2pt_res_window    |  residual window size for the residual robust kernel function of point to point correspondence (only available when residual weight is enabled) | 0.1 | 
 |    pt2pl_res_window    |  residual window size for the residual robust kernel function of point to plane correspondence (only available when residual weight is enabled)| 0.1 |
 |    pt2li_res_window    |  residual window size for the residual robust kernel function of point to line correspondence (only available when residual weight is enabled) | 0.1 |
+|   converge_tran    |  registration convergence threshold for translation (unit: m)  |   0.001  |
+|   converge_rot_d  | registration convergence threshold for rotation (unit: deg)  |   0.01   |
+|   initial_guess_mode   |  use which kind of initial guess(0: no initial guess, 1: uniform motion(translation only), 2: uniform motion(translation+rotation), 3:imu based) |  0  |
 |    loop_closure_detection_on   | do loop closure detection and pose graph optimization or not                                                                                                                  |     false     |
 |        submap_accu_tran     | accumulated translation (unit: m) for generating a new submap                                                                                                                                     |      40.0     |
 |        submap_accu_rot     | accumulated rotation (unit: deg) for generating a new submap                                                                                                                                     |      120.0     |
