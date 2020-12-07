@@ -1,7 +1,5 @@
 |            Parameters           |                                                                                  Description                                                                                  | Default value |
 |:------------------------------:|:-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------:|:-------------:|
-|     Visualization and Evaluation         |
-|:------------------------------:|:-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------:|:-------------:|
 |   motion_compensation_method   | method for motion compensation of lidar (0: disabled, 1: uniform motion model (from point-wise timestamp), 2: from azimuth, 3: from azimuth (rotation-only), 4: imu-assisted) |       0       |
 |          used_feature_type     | used_feature_type (1: on, 0: off, order: ground, pillar, beam, facade, roof, vetrex) |  "111111"  |
 |     adaptive_parameters_on     | use self-adaptive parameters for different surroundings and road situation                                                                                                    |     false     |
