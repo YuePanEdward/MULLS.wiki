@@ -24,6 +24,10 @@
 |    pt2pt_res_window    |  residual window size for the residual robust kernel function of point to point correspondence (only available when residual weight is enabled) | 0.1 | 
 |    pt2pl_res_window    |  residual window size for the residual robust kernel function of point to plane correspondence (only available when residual weight is enabled)| 0.1 |
 |    pt2li_res_window    |  residual window size for the residual robust kernel function of point to line correspondence (only available when residual weight is enabled) | 0.1 |
+|   normal_shooting_on  |  using normal shooting instead of nearest neighbor searching when determing correspondences | false |
+|  corr_dis_thre_init   |  distance threshold (unit: m) between correspondence points at begining (the first iteration)  |  1.5  |
+|  corr_dis_thre_min    |  minimum distance threshold (unit: m) between correspondence points at begining |  0.5  |
+|   dis_thre_update_rate  |   update rate (divided by this value at each iteration) for distance threshold between correspondence points |  1.1 |
 |   converge_tran    |  registration convergence threshold for translation (unit: m)  |   0.001  |
 |   converge_rot_d  | registration convergence threshold for rotation (unit: deg)  |   0.01   |
 |   initial_guess_mode   |  use which kind of initial guess(0: no initial guess, 1: uniform motion(translation only), 2: uniform motion(translation+rotation), 3:imu based) |  0  |
