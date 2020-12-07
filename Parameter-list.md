@@ -47,4 +47,7 @@
 |        robust_kernel_on        | turn on the robust kernel function in pgo                                                                                                                                     |      true     |
 |   cooling_submap_num   |   waiting for several submaps (without loop closure detection) after applying a successful pgo |  2  |
 |   equal_weight_on   |  using equal weight (identidy matrix) for the information matrix in pose graph optimization  |  false  | 
+|  diagonal_information_matrix_on  |   use diagonal information matrix in pgo or not  |  false  |
+| max_iter_inter_submap  |   max iteration number for inter submap pgo   | 100  |
+| max_iter_inner_submap  |   max iteration number for inner submap pgo   | 100  |
 | pose_graph_optimization_method | use which library to do pgo (select from g2o, ceres and gtsam)                                                                                                                |    "ceres"    |
