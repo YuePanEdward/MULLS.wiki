@@ -1,6 +1,7 @@
 |            Parameters           |                                                                                  Description                                                                                  | Default value |
 |:------------------------------:|:-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------:|:-------------:|
 |   motion_compensation_method   | method for motion compensation of lidar (0: disabled, 1: uniform motion model (from point-wise timestamp), 2: from azimuth, 3: from azimuth (rotation-only), 4: imu-assisted) |       0       |
+|          used_feature_type     | used_feature_type (1: on, 0: off, order: ground, pillar, beam, facade, roof, vetrex) |  "111111"  |
 |     adaptive_parameters_on     | use self-adaptive parameters for different surroundings and road situation                                                                                                    |     false     |
 |        cloud_pca_neigh_r       | pca neighborhood searching radius (unit: m) for target point cloud                                                                                                            |      0.5      |
 |        cloud_pca_neigh_k       | use only the k nearest neighbor in the r-neighborhood to do PCA                                                                                                               |       20      |
@@ -18,9 +19,14 @@
 |     beam_down_fixed_num   | fixed number of the detected beam feature points (for source point cloud)                                                                                             |     100     |
 |     roof_down_fixed_num   | fixed number of the detected roof feature points (for source point cloud)                                                                                             |     0     |
 |     unground_down_fixed_num  | fixed number of the unground points used for PCA calculation                                                                                            |     15000     |
+|     corr_weight_strategy   | weighting strategy for correspondences (1: on, 0: off, order: x,y,z balanced weight, residual weight, distance weight, intensity weight) | "1101" |
+|     z_xy_balance_ratio  |  the weight ratio of the error along z and x,y direction (only available when balanced weight is enabled) | 1.0 |
+|    pt2pt_res_window    |  residual window size for the residual robust kernel function of point to point correspondence (only available when residual weight is enabled) | 0.1 | 
+|    pt2pl_res_window    |  residual window size for the residual robust kernel function of point to plane correspondence (only available when residual weight is enabled)| 0.1 |
+|    pt2li_res_window    |  residual window size for the residual robust kernel function of point to line correspondence (only available when residual weight is enabled) | 0.1 |
 |    loop_closure_detection_on   | do loop closure detection and pose graph optimization or not                                                                                                                  |     false     |
 |        submap_accu_tran     | accumulated translation (unit: m) for generating a new submap                                                                                                                                     |      40.0     |
 |        submap_accu_rot     | accumulated rotation (unit: deg) for generating a new submap                                                                                                                                     |      120.0     |
 |        submap_accu_frame     | accumulated frame number for generating a new submap                                                                                                                                     |      150     |
 |        robust_kernel_on        | turn on the robust kernel function in pgo                                                                                                                                     |      true     |
-| pose_graph_optimization_method | use which library to do pgo (select from g2o, ceres and gtsam)                                                                                                                |    'ceres'    |
+| pose_graph_optimization_method | use which library to do pgo (select from g2o, ceres and gtsam)                                                                                                                |    "ceres"    |
