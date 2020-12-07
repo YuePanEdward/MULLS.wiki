@@ -30,6 +30,9 @@
 |   dis_thre_update_rate  |   update rate (divided by this value at each iteration) for distance threshold between correspondence points |  1.1 |
 |   converge_tran    |  registration convergence threshold for translation (unit: m)  |   0.001  |
 |   converge_rot_d  | registration convergence threshold for rotation (unit: deg)  |   0.01   |
+|    local_map_max_pt_num  |  max feature point number allowed for the local map  | 20000 |
+|    local_map_radius  |  the radius (unit: m) of the local map (regarded as a sphere aera) |  100.0  |
+|   append_frame_radius  |  the radius (unit: m) of the frame that used to append into the local map | 60.0 |
 |   initial_guess_mode   |  use which kind of initial guess(0: no initial guess, 1: uniform motion(translation only), 2: uniform motion(translation+rotation), 3:imu based) |  0  |
 |    loop_closure_detection_on   | do loop closure detection and pose graph optimization or not                                                                                                                  |     false     |
 |        submap_accu_tran     | accumulated translation (unit: m) for generating a new submap                                                                                                                                     |      40.0     |
