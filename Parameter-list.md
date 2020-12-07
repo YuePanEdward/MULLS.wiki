@@ -34,12 +34,17 @@
 |   reg_max_iter_num_s2m |  max iteration number for icp-based registration (scan to map) |  15  |
 |   reg_max_iter_num_m2m |  max iteration number for icp-based registration (map to map) |  20  |
 |    local_map_max_pt_num  |  max feature point number allowed for the local map  | 20000 |
+|    local_map_max_vertex_pt_num   |   max vertex key point number allowed for the local map  |  1000  |
 |    local_map_radius  |  the radius (unit: m) of the local map (regarded as a sphere aera) |  100.0  |
 |   append_frame_radius  |  the radius (unit: m) of the frame that used to append into the local map | 60.0 |
+|   apply_map_based_dynamic_removal  |   use map based dynamic object removal or not  | false  |
+|  dynamic_removal_radius  |  the radius (unit: m) of the map based dynamic object removing (only available when the dynamic object removal is on) | 30.0 |
 |   initial_guess_mode   |  use which kind of initial guess(0: no initial guess, 1: uniform motion(translation only), 2: uniform motion(translation+rotation), 3:imu based) |  0  |
 |    loop_closure_detection_on   | do loop closure detection and pose graph optimization or not                                                                                                                  |     false     |
 |        submap_accu_tran     | accumulated translation (unit: m) for generating a new submap                                                                                                                                     |      40.0     |
 |        submap_accu_rot     | accumulated rotation (unit: deg) for generating a new submap                                                                                                                                     |      120.0     |
 |        submap_accu_frame     | accumulated frame number for generating a new submap                                                                                                                                     |      150     |
 |        robust_kernel_on        | turn on the robust kernel function in pgo                                                                                                                                     |      true     |
+|   cooling_submap_num   |   waiting for several submaps (without loop closure detection) after applying a successful pgo |  2  |
+|   equal_weight_on   |  using equal weight (identidy matrix) for the information matrix in pose graph optimization  |  false  | 
 | pose_graph_optimization_method | use which library to do pgo (select from g2o, ceres and gtsam)                                                                                                                |    "ceres"    |
