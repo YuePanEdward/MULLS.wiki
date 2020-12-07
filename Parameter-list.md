@@ -30,6 +30,9 @@
 |   dis_thre_update_rate  |   update rate (divided by this value at each iteration) for distance threshold between correspondence points |  1.1 |
 |   converge_tran    |  registration convergence threshold for translation (unit: m)  |   0.001  |
 |   converge_rot_d  | registration convergence threshold for rotation (unit: deg)  |   0.01   |
+|   reg_max_iter_num_s2s |  max iteration number for icp-based registration (scan to scan) |  15  |
+|   reg_max_iter_num_s2m |  max iteration number for icp-based registration (scan to map) |  15  |
+|   reg_max_iter_num_m2m |  max iteration number for icp-based registration (map to map) |  20  |
 |    local_map_max_pt_num  |  max feature point number allowed for the local map  | 20000 |
 |    local_map_radius  |  the radius (unit: m) of the local map (regarded as a sphere aera) |  100.0  |
 |   append_frame_radius  |  the radius (unit: m) of the frame that used to append into the local map | 60.0 |
