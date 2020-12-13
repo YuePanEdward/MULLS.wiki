@@ -2,9 +2,11 @@
 |:------------------------------:|:-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------:|:-------------:|
 |   motion_compensation_method   | method for motion compensation of lidar (0: disabled, 1: uniform motion model (from point-wise timestamp), 2: from azimuth, 3: from azimuth (rotation-only), 4: imu-assisted) |       0       |
 |  scan_to_scan_module_on  |  conduct scan-to-scan registration before scan-to-map registration or just conduct scan-to-map registration  | false |
+|  initial_scan2scan_frame_num  | only conduct scan to scan registration for the first　${initial_scan2scan_frame_num} frames when the feature points in the local map is not enough | 3 |
 |          used_feature_type     | used_feature_type (1: on, 0: off, order: ground, pillar, beam, facade, roof, vetrex). ground, facade and roof points are planar points (using point-to-plane distance metric), pillar and beam are linear points (using point-to-line distance metric), vertex points are spherical points (using point-to-point distance metric). |  "111111"  |
 |     adaptive_parameters_on     | use self-adaptive parameters for different surroundings and road situation                                                                                                    |     false     |
 |  semantic_assist_on  |  apply semantic mask to assist the geometric feature points extraction, only available when the semantic segementation module is on or the semantic mask is provided | false |
+|   cloud_down_res    |   voxel size (m) of the voxel downsampling for the point cloud. if it is set as 0.0, then the voxel downsampling would be disabled |  0.0 | 
 |        cloud_pca_neigh_r       | pca neighborhood searching radius (unit: m) for target point cloud                                                                                                            |      0.5      |
 |        cloud_pca_neigh_k       | use only the k nearest neighbor in the r-neighborhood to do PCA                                                                                                               |       20      |
 |          gf_grid_size          | grid size (unit: m) for ground segmentation                                                                                                                                   |      2.0      |
@@ -41,6 +43,7 @@
 |    local_map_max_pt_num  |  max feature point number allowed for the local map  | 20000 |
 |    local_map_max_vertex_pt_num   |   max vertex key point number allowed for the local map  |  1000  |
 |    local_map_radius  |  the radius (unit: m) of the local map (regarded as a sphere aera) |  100.0  |
+|  local_map_recalculation_frequency | recalculate the linear features (pillar, beam points) in the local map every ${local_map_recalculation_frequency} frame | 99999 |
 |   append_frame_radius  |  the radius (unit: m) of the frame that used to append into the local map | 60.0 |
 |   apply_map_based_dynamic_removal  |   use map based dynamic object removal or not  | false  |
 |  dynamic_removal_radius  |  the radius (unit: m) of the map based dynamic object removing (only available when the dynamic object removal is on) | 30.0 |
