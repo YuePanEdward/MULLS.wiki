@@ -1,8 +1,10 @@
 |            Parameters           |                                                                                  Description                                                                                  | Default value |
 |:------------------------------:|:-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------:|:-------------:|
 |   motion_compensation_method   | method for motion compensation of lidar (0: disabled, 1: uniform motion model (from point-wise timestamp), 2: from azimuth, 3: from azimuth (rotation-only), 4: imu-assisted) |       0       |
-|          used_feature_type     | used_feature_type (1: on, 0: off, order: ground, pillar, beam, facade, roof, vetrex) |  "111111"  |
+|  scan_to_scan_module_on  |  conduct scan-to-scan registration before scan-to-map registration or just conduct scan-to-map registration  | false |
+|          used_feature_type     | used_feature_type (1: on, 0: off, order: ground, pillar, beam, facade, roof, vetrex). ground, facade and roof points are planar points (using point-to-plane distance metric), pillar and beam are linear points (using point-to-line distance metric), vertex points are spherical points (using point-to-point distance metric). |  "111111"  |
 |     adaptive_parameters_on     | use self-adaptive parameters for different surroundings and road situation                                                                                                    |     false     |
+|  semantic_assist_on  |  apply semantic mask to assist the geometric feature points extraction, only available when the semantic segementation module is on or the semantic mask is provided | false |
 |        cloud_pca_neigh_r       | pca neighborhood searching radius (unit: m) for target point cloud                                                                                                            |      0.5      |
 |        cloud_pca_neigh_k       | use only the k nearest neighbor in the r-neighborhood to do PCA                                                                                                               |       20      |
 |          gf_grid_size          | grid size (unit: m) for ground segmentation                                                                                                                                   |      2.0      |
@@ -11,7 +13,8 @@
 |         ground_normal_method   | method for estimating the ground points' normal vector ( 0: directly use (0,0,1), 1: estimate normal in fix radius neighborhood , 2: estimate normal in k nearest neighborhood, 3: use ransac to estimate plane coeffs in a grid) | 0 |
 |       sharpen_with_nms_on      | use non-maximum supression to get the sharpen feature points from unsharpen points or not (use higher threshold)                                                              |      true     |
 |          linearity_thre          | pca linearity minimum threshold for target point cloud |    0.65    |    
-|          planarity_thre          | pca planarity minimum threshold for target point cloud |    0.65    |                                                                                                                                 
+|          planarity_thre          | pca planarity minimum threshold for target point cloud |    0.65    |  
+|            curvature_thre    |  pca local curvature threshold  |  0.1  |                                                                                                                               
 |     fixed_num_downsampling_on  | enable/disable the fixed point number downsampling (processing time's standard deviation would br smaller)                                                                                              |     true      |
 |     ground_down_fixed_num  | fixed number of the detected ground feature points (for source point cloud)                                                                                             |     500     |
 |     pillar_down_fixed_num  | fixed number of the detected pillar feature points (for source point cloud)                                                                                             |     150     |
@@ -24,12 +27,14 @@
 |    pt2pt_res_window    |  residual window size for the residual robust kernel function of point to point correspondence (only available when residual weight is enabled) | 0.1 | 
 |    pt2pl_res_window    |  residual window size for the residual robust kernel function of point to plane correspondence (only available when residual weight is enabled)| 0.1 |
 |    pt2li_res_window    |  residual window size for the residual robust kernel function of point to line correspondence (only available when residual weight is enabled) | 0.1 |
+|  reg_intersection_filter_on |  filter the points outside the intersection aera of two point cloud during registration | true |
 |   normal_shooting_on  |  using normal shooting instead of nearest neighbor searching when determing correspondences | false |
-|  corr_dis_thre_init   |  distance threshold (unit: m) between correspondence points at begining (the first iteration)  |  1.5  |
+|  corr_dis_thre_init   |  distance threshold (unit: m) between correspondence points at begining (the first iteration). Increase this value when the vehicle is moving fast  |  1.5  |
 |  corr_dis_thre_min    |  minimum distance threshold (unit: m) between correspondence points at begining |  0.5  |
 |   dis_thre_update_rate  |   update rate (divided by this value at each iteration) for distance threshold between correspondence points |  1.1 |
 |   converge_tran    |  registration convergence threshold for translation (unit: m)  |   0.001  |
 |   converge_rot_d  | registration convergence threshold for rotation (unit: deg)  |   0.01   |
+|   post_sigma_thre   |   the maximum threshold for the posterior standard deviation of the least square adjustment during the registration (unit:m). if the posterior standard deviation is larger than this value, the registration would be regarded as failed. | 0.25 |
 |   reg_max_iter_num_s2s |  max iteration number for icp-based registration (scan to scan) |  15  |
 |   reg_max_iter_num_s2m |  max iteration number for icp-based registration (scan to map) |  15  |
 |   reg_max_iter_num_m2m |  max iteration number for icp-based registration (map to map) |  20  |
