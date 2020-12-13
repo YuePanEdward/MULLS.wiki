@@ -3,6 +3,9 @@
 |  cloud_1_down_res | voxel size (m) of the voxel downsampling for the target point cloud. If it is set as 0.0, voxel downsampling would be disabled | 0.05 |
 |  cloud_2_down_res |  similar to ${cloud_1_down_res}, for the source point cloud  | 0.05 |
 | gf_grid_size  | grid size (m) for ground segmentation | 2.0 |
+| gf_in_grid_h_thre | height threshold (m) above the lowest point in a grid for ground segmentation | 0.3 |
+| gf_neigh_grid_h_thre | height threshold(m) among neighbor grids for ground segmentation | 2.2 |
+| gf_max_h | max height(m) allowed for ground point | DBL_MAX |
 | pca_neighbor_radius | PCA neighborhood searching radius (unit: m) | 1.0 | 
 | pca_neighbor_count | use only the k nearest neighbor in the r-neighborhood to do PCA | 20 |
 | linearity_thre | PCA linearity threshold | 0.6 |
