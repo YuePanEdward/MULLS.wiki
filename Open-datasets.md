@@ -18,7 +18,7 @@
 
 [MulRan: Multimodal Range Dataset for Urban Place Recognition](https://sites.google.com/view/mulran-pr/home)
 
-[New College Dataset](https://ori.ox.ac.uk/older-projects/new-college-dataset/)
+[New College Dataset](https://ori-drs.github.io/newer-college-dataset/)
 
 ### 32-line mechanical LiDAR
 
