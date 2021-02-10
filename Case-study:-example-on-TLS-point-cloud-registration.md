@@ -1,4 +1,4 @@
-### This page show you an example on using MULLS-ICP together with TEASER++ for TLS point cloud registration.
+### This page shows you an example on using MULLS-ICP together with TEASER++ for TLS point cloud registration.
 
 Terrestrial laser scanning **(TLS)** can collect very dense point cloud over a large area with high accuracy.
 
