@@ -1,6 +1,6 @@
 ### Evaluation metrics:
 
-#### ATE, ARE defined in KITTI Odometry dataset
+ATE, ARE defined in KITTI Odometry benchmark
 
 ### Evaluation results:
 ![](https://github.com/YuePanEdward/MULLS/blob/main/assets/MULLS-on-KITTI.png)
